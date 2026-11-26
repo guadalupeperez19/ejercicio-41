@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 41 - Tarjetas de Presentación</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        .tarjeta { border: 1px solid #ccc; padding: 16px; margin-bottom: 12px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Tarjetas de Presentación</h1>
+    <div id="contenedor-tarjetas"></div>
+
+    <script>
+        function crearTarjeta({ nombre, profesion, descripcion }) {
+            const div = document.createElement("div");
+            div.className = "tarjeta";
+            div.innerHTML = `
+                <h2>${nombre}</h2>
+                <h4>${profesion}</h4>
+                <p>${descripcion}</p>
+            `;
+            return div;
+        }
+
+        const contenedor = document.getElementById("contenedor-tarjetas");
+        const personas = [
+            {
+                nombre: "Guadalupe Pérez",
+                profesion: "Estudiante de Analista Programador",
+                descripcion: "Desarrollando interfaces web y practicando componentes en HTML y JS."
+            },
+            {
+                nombre: "Martín Gómez",
+                profesion: "Diseñador UI/UX",
+                descripcion: "Enfocado en experiencias limpias y accesibles."
+            },
+            {
+                nombre: "Lucía Fernández",
+                profesion: "Desarrolladora Frontend",
+                descripcion: "Apasionada por el desarrollo web y las interfaces claras."
+            }
+        ];
+
+        personas.forEach((persona) => {
+            contenedor.appendChild(crearTarjeta(persona));
+        });
+    </script>
+</body>
+</html>
